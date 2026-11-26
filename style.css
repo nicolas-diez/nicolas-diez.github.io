@@ -65,6 +65,7 @@ nav.top ul a:hover { color: var(--text); }
 .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 56px; align-items: center; }
 .eyebrow { font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
 .eyebrow .sep { margin: 0 8px; }
+.eyebrow .it { white-space: nowrap; }
 .ic-ub {
   width: 15px; height: 15px; vertical-align: -3px; margin-right: 6px;
   fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
@@ -296,6 +297,18 @@ dialog .ok { color: var(--teal); font-weight: 600; }
 /* Aparición al hacer scroll */
 .aparece { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .aparece.visible { opacity: 1; transform: none; }
+
+/* Celular: hero compacto. Encabezado más chico y pegado arriba, párrafo corto (los ejemplos quedan para pantallas grandes) */
+@media (max-width: 700px) {
+  .hero { padding: 18px 0 36px; }
+  .eyebrow { font-size: 10px; letter-spacing: 1.2px; margin-bottom: 10px; line-height: 1.7; }
+  .eyebrow .sep { margin: 0 4px; }
+  .ic-ub { width: 12px; height: 12px; margin-right: 4px; vertical-align: -2px; }
+  h1 { font-size: 36px; margin-bottom: 16px; }
+  .hook { font-size: 16px; margin-bottom: 20px; }
+  .solo-escritorio { display: none; }
+  .botones .btn { padding: 11px 16px; font-size: 14px; }
+}
 
 /* Celular: Impacto y Trabajar juntos como carruseles que se deslizan con el dedo, con la tarjeta siguiente asomando */
 .puntos { display: none; }
