@@ -284,6 +284,22 @@ dialog .ok { color: var(--teal); font-weight: 600; }
 .aparece { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .aparece.visible { opacity: 1; transform: none; }
 
+/* Celular: Impacto y Trabajar juntos como carruseles que se deslizan con el dedo, con la tarjeta siguiente asomando */
+.puntos { display: none; }
+@media (max-width: 700px) {
+  .grilla, .tarjetas {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    margin: 0 -18px; padding: 4px 18px 10px; scroll-padding: 0 18px; scrollbar-width: none;
+  }
+  .grilla::-webkit-scrollbar, .tarjetas::-webkit-scrollbar { display: none; }
+  .grilla > .item { flex: 0 0 72%; scroll-snap-align: start; }
+  .tarjetas > .tarjeta { flex: 0 0 84%; scroll-snap-align: start; }
+  .item:hover { transform: none; }
+  .puntos { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+  .puntos span { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background 0.2s, width 0.2s; }
+  .puntos span.on { background: var(--orange); width: 18px; border-radius: 4px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glow, .cinta .pista, .fondo-banner { animation: none; }
   .aparece { opacity: 1; transform: none; transition: none; }

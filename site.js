@@ -38,37 +38,48 @@
     }
   });
 
-  // Linterna del hero: sigue al mouse, ilumina el banner y descubre la malla. Solo con mouse y sin «reducir movimiento».
+  // Linterna del hero: sigue al mouse o al dedo, ilumina el banner y descubre la malla de agua.
+  // En el celular se activa al tocar o deslizar sobre el hero, sin frenar el scroll. Nada si la persona pidió «reducir movimiento».
   var hero = document.querySelector(".hero");
-  var conMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (hero && conMouse && !quieto) {
-    var pendiente = null;
-    hero.addEventListener("pointermove", function (e) {
+  if (hero && !quieto) {
+    var agua = iniciarAgua(hero);
+    var pendiente = null, ultimo = null, apagar = null;
+    function seguir(cx, cy) {
+      ultimo = [cx, cy];
+      if (apagar) { clearTimeout(apagar); apagar = null; }
       if (pendiente) return;
       pendiente = requestAnimationFrame(function () {
         var r = hero.getBoundingClientRect();
-        var x = e.clientX - r.left, y = e.clientY - r.top;
+        var x = ultimo[0] - r.left, y = ultimo[1] - r.top;
         hero.style.setProperty("--mx", x + "px");
         hero.style.setProperty("--my", y + "px");
-        hero.style.setProperty("--gx", (x * -0.05) + "px");
-        hero.style.setProperty("--gy", (y * -0.05) + "px");
         hero.classList.add("activo");
+        if (agua) agua.mover(x, y);
         var lema = hero.querySelector(".lema-bajo");
         if (lema) {
           var l = lema.getBoundingClientRect();
-          var d = Math.hypot(e.clientX - (l.left + l.width / 2), e.clientY - (l.top + l.height / 2));
+          var d = Math.hypot(ultimo[0] - (l.left + l.width / 2), ultimo[1] - (l.top + l.height / 2));
           lema.style.setProperty("--lema-op", (0.08 + 0.62 * Math.max(0, 1 - d / 300)).toFixed(3));
         }
         pendiente = null;
       });
-    });
-    hero.addEventListener("pointerleave", function () {
-      hero.classList.remove("activo");
-      var lema = hero.querySelector(".lema-bajo");
-      if (lema) lema.style.removeProperty("--lema-op");
-    });
-    iniciarAgua(hero);
+    }
+    function soltar(demora) {
+      apagar = setTimeout(function () {
+        hero.classList.remove("activo");
+        if (agua) agua.salir();
+        var lema = hero.querySelector(".lema-bajo");
+        if (lema) lema.style.removeProperty("--lema-op");
+      }, demora);
+    }
+    hero.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") seguir(e.clientX, e.clientY); });
+    hero.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") soltar(0); });
+    function alTocar(e) { var t = e.touches[0]; if (t) seguir(t.clientX, t.clientY); }
+    hero.addEventListener("touchstart", alTocar, { passive: true });
+    hero.addEventListener("touchmove", alTocar, { passive: true });
+    hero.addEventListener("touchend", function () { soltar(900); }, { passive: true });
+    hero.addEventListener("touchcancel", function () { soltar(900); }, { passive: true });
   }
 
   // Malla de agua: una grilla de líneas que se ondula en anillos alrededor del mouse,
@@ -89,11 +100,6 @@
     }
     medir();
     window.addEventListener("resize", medir);
-    hero.addEventListener("pointermove", function (e) {
-      var r = hero.getBoundingClientRect();
-      mx = e.clientX - r.left; my = e.clientY - r.top; dentro = true;
-    });
-    hero.addEventListener("pointerleave", function () { dentro = false; });
 
     function desplazar(x, y, t) {
       var dx = x - mx, dy = y - my, d = Math.sqrt(dx * dx + dy * dy);
@@ -125,7 +131,28 @@
       requestAnimationFrame(cuadro);
     }
     requestAnimationFrame(cuadro);
+    return {
+      mover: function (x, y) { mx = x; my = y; dentro = true; },
+      salir: function () { dentro = false; }
+    };
   }
+
+  // Puntos debajo de cada carrusel del celular: muestran que hay más tarjetas hacia el costado y cuál se ve.
+  document.querySelectorAll(".grilla, .tarjetas").forEach(function (pista) {
+    var hijos = pista.children;
+    var puntos = document.createElement("div");
+    puntos.className = "puntos"; puntos.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < hijos.length; i++) puntos.appendChild(document.createElement("span"));
+    pista.after(puntos);
+    function marcar() {
+      var paso = hijos.length > 1 ? hijos[1].offsetLeft - hijos[0].offsetLeft : 1;
+      var activo = Math.round(pista.scrollLeft / paso);
+      if (pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 4) activo = hijos.length - 1;
+      for (var j = 0; j < puntos.children.length; j++) puntos.children[j].classList.toggle("on", j === activo);
+    }
+    pista.addEventListener("scroll", marcar, { passive: true });
+    marcar();
+  });
 
   if ("IntersectionObserver" in window) {
     var obs = new IntersectionObserver(function (entradas) {
