@@ -138,8 +138,9 @@ h1 em { font-style: normal; font-weight: 800; background: var(--grad); -webkit-b
 .col-perfil .perfil { width: 100%; }
 /* Como un cartel: grande, en bloque, en dos o tres renglones según el ancho de la columna */
 .lema-bajo {
-  margin: 22px 0 0; width: 100%; font-size: clamp(30px, 3.1vw, 44px); line-height: 1.02; font-weight: 800;
-  letter-spacing: 3px; text-transform: uppercase; text-align: center; color: #fff;
+  margin: 22px 0 0; width: max-content; max-width: none; white-space: nowrap;
+  font-size: clamp(30px, 3.1vw, 44px); line-height: 1.02; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase; text-align: center; color: #fff;
   opacity: var(--lema-op, 0.08); transition: opacity 0.25s ease;
 }
 @media (max-width: 900px) { .lema-bajo { display: none; } }
