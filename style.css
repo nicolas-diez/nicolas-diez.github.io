@@ -136,9 +136,11 @@ h1 em { font-style: normal; font-weight: 800; background: var(--grad); -webkit-b
 /* «The Everything Agent» debajo de la tarjeta: casi invisible, se enciende cuando el mouse se acerca (site.js) */
 .col-perfil { display: flex; flex-direction: column; align-items: center; }
 .col-perfil .perfil { width: 100%; }
+/* Como un cartel: grande, en bloque, en dos o tres renglones según el ancho de la columna */
 .lema-bajo {
-  margin: 20px 0 0; font-size: 15px; font-weight: 800; letter-spacing: 5px; text-transform: uppercase;
-  white-space: nowrap; text-align: center; color: #fff; opacity: var(--lema-op, 0.08); transition: opacity 0.25s ease;
+  margin: 22px 0 0; width: 100%; font-size: clamp(30px, 3.1vw, 44px); line-height: 1.02; font-weight: 800;
+  letter-spacing: 3px; text-transform: uppercase; text-align: center; color: #fff;
+  opacity: var(--lema-op, 0.08); transition: opacity 0.25s ease;
 }
 @media (max-width: 900px) { .lema-bajo { display: none; } }
 @keyframes deriva { from { transform: scale(1.05) translateX(0); } to { transform: scale(1.12) translateX(-3%); } }
