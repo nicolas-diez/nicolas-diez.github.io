@@ -1,0 +1,28 @@
+# Nicolás Diez
+
+> Product leader based in Buenos Aires, Argentina. Builds products that make everyday life easier for millions of users: integration APIs (200+ POS partners, 100K+ merchants), white-label platforms (card networks, banks and retailers in 10+ countries), and checkout and pricing (a super-app with 30M+ active users). 9+ years in product management at Rappi, Despegar and Mercado Pago. Open to remote Head of Product, Director of Product, Principal PM, Group PM and Senior PM roles (US or Latin America), and to fractional CPO work for fintech, marketplace and delivery founders.
+
+Contact: nicolasjdiez@gmail.com · LinkedIn: https://www.linkedin.com/in/nicolasjdiez · GitHub: https://github.com/nicolas-diez · X: https://x.com/NikkoDiez
+
+## Experience
+
+- Rappi, Head of Product, Pricing & Checkout (2025 to present): pricing and fee experimentation with eight-figure annualized EBITDA impact; checkout and payments across mobile apps and web; AI-native product development with agents.
+- Rappi, Head of Product, Restaurant Integrations (2023 to 2025): one standard, multi-tenant integration API for 200+ POS partners and 100K+ merchants; integrated order share from 35% to 60%; 99.9% uptime; led Rappi's side of Open Delivery, Brazil's open API standard; public Financial API.
+- Despegar, Senior PM, M&A Integrations and B2B2C Platforms (2019 to 2022): multi-tenant white-label platform for Visa, Mastercard, Santander, Itaú, BBVA, Nubank, Liverpool and Coppel across 10+ countries; B2B from under 1% to 35% of revenue; post-M&A integrations cut from about 12 months to 3; led and mentored PMs and POs.
+- Mercado Pago, UX Product Specialist (2017 to 2019): founding team of in-store QR payments.
+
+## Fractional CPO
+
+For founders of fintech, marketplace and delivery companies: a two-week product diagnostic (product map, the three problems holding back growth, a prioritized list and a 90-day plan), then execution over months (specs, roadmap, leading the team through launch), user research and AI prototypes, and products with AI agents at the core (what each agent decides, what a person approves, how it's measured with evals).
+
+## Also
+
+- Builds an AI-native personal operating system in public: https://github.com/nicolas-diez/personal-os
+- Taught "Growth & Monetization" at Crehana (10K+ students). Executive MBA, IAE Business School. Product Management program, Darden. Represented Rappi in Open Delivery (Brazil).
+- Spanish (native), English (advanced, C1).
+
+## Pages
+
+- [English](https://nicolas-diez.github.io/)
+- [Español](https://nicolas-diez.github.io/es/)
+- [Português](https://nicolas-diez.github.io/pt/)

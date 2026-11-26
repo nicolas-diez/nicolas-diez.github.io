@@ -1,0 +1,300 @@
+:root {
+  --bg: #0b0d12;
+  --surface: #131722;
+  --surface-2: #1a1f2d;
+  --text: #eef1f6;
+  --muted: #9aa3b5;
+  --line: #262c3b;
+  --orange: #ff7a3d;
+  --teal: #3dd6c4;
+  --grad: linear-gradient(100deg, var(--orange), #ffb067 40%, var(--teal));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+a { color: var(--teal); }
+img { max-width: 100%; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Navegación */
+nav.top {
+  position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+  background: rgba(11, 13, 18, 0.72); border-bottom: 1px solid var(--line);
+}
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
+nav.top .brand { font-weight: 800; letter-spacing: 0.5px; color: var(--text); text-decoration: none; }
+nav.top .brand span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+nav.top ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+nav.top ul a { color: var(--muted); text-decoration: none; }
+nav.top ul a b { color: var(--orange); font-weight: 600; margin-right: 6px; }
+nav.top ul a:hover { color: var(--text); }
+.lang { display: flex; gap: 10px; font-size: 13px; }
+.lang a { color: var(--muted); text-decoration: none; }
+.lang strong { color: var(--text); }
+
+/* Hero */
+.hero { position: relative; padding: 96px 0 72px; overflow: hidden; }
+.glow {
+  position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.38; z-index: 0;
+  animation: flotar 18s ease-in-out infinite alternate;
+}
+.glow.a { width: 520px; height: 520px; background: var(--orange); top: -160px; right: -120px; }
+.glow.b { width: 420px; height: 420px; background: var(--teal); bottom: -200px; left: -140px; animation-delay: -6s; }
+@keyframes flotar {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-60px, 40px) scale(1.12); }
+}
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 56px; align-items: center; }
+.eyebrow { font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+.eyebrow .sep { margin: 0 8px; }
+.ic-ub {
+  width: 15px; height: 15px; vertical-align: -3px; margin-right: 6px;
+  fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+h1 {
+  font-size: clamp(40px, 6.4vw, 78px); line-height: 1.04; font-weight: 300;
+  letter-spacing: -1.5px; margin: 0 0 26px;
+}
+h1 em { font-style: normal; font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hook { font-size: 20px; color: #cfd5e2; max-width: 640px; margin: 0 0 30px; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.btn {
+  display: inline-block; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  padding: 12px 20px; border-radius: 999px; text-decoration: none;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--teal); }
+.btn.primary { background: var(--grad); color: #111; border: 0; }
+
+.perfil {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+  text-align: center;
+}
+.foto-marco {
+  width: 100%; aspect-ratio: 1; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 24px 60px -20px rgba(255,122,61,0.55);
+}
+/* Encuadre en la cara: se amplía la foto y se corre hacia arriba para que no dominen los brazos */
+.foto {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transform: scale(1.2); transform-origin: 54% 22%;
+}
+.lema {
+  margin: 14px 0 0 !important; font-size: 12px !important; letter-spacing: 4px; text-transform: uppercase;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  font-weight: 700;
+}
+.btn .ic, .btn svg.ic {
+  width: 18px; height: 18px; vertical-align: -4px; margin-right: 8px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+/* El banner de LinkedIn como transparencia detrás del hero, que se mueve despacio */
+.fondo-banner {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  /* Ampliado y corrido para que el texto que trae la imagen quede fuera de cuadro */
+  background: url("assets/banner.png") 15% 0% / auto 140% no-repeat;
+  opacity: 0.07; mix-blend-mode: screen;
+  animation: deriva 40s ease-in-out infinite alternate;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 62%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 62%);
+}
+/* Linterna que sigue al mouse: ilumina el banner y descubre una malla (como Disruptive) */
+.hero { --mx: 70%; --my: 35%; --gx: 0px; --gy: 0px; }
+.fondo-banner.luz {
+  opacity: 0; transition: opacity 0.5s ease;
+  -webkit-mask-image: radial-gradient(circle 280px at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.55) 40%, transparent 100%);
+  mask-image: radial-gradient(circle 280px at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.55) 40%, transparent 100%);
+  animation: none; transform: scale(1.05);
+}
+.hero.activo .fondo-banner.luz { opacity: 0.4; }
+/* Malla como agua: la dibuja site.js en un canvas y se ondula alrededor del mouse */
+.malla { position: absolute; inset: 0; z-index: 0; pointer-events: none; width: 100%; height: 100%; }
+/* «The Everything Agent» como parte del fondo, debajo de la tarjeta del perfil: casi invisible, se lee con la linterna */
+.lema-fondo {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  display: flex; justify-content: flex-end; align-items: flex-end;
+  padding: 0 max(16px, calc((100vw - 1120px) / 2 - 8px)) 58px;
+}
+.lema-fondo span {
+  font-size: clamp(22px, 2.6vw, 36px); font-weight: 800; letter-spacing: 8px; text-transform: uppercase;
+  color: #fff; opacity: 0.06; white-space: nowrap;
+}
+.lema-fondo.luz span { opacity: 0.7; }
+.lema-fondo.luz {
+  opacity: 0; transition: opacity 0.5s ease;
+  -webkit-mask-image: radial-gradient(circle 240px at var(--mx) var(--my), #000 0%, transparent 85%);
+  mask-image: radial-gradient(circle 240px at var(--mx) var(--my), #000 0%, transparent 85%);
+}
+.hero.activo .lema-fondo.luz { opacity: 1; }
+@media (max-width: 900px) { .lema-fondo { display: none; } }
+/* «The Everything Agent» debajo de la tarjeta: casi invisible, se enciende cuando el mouse se acerca (site.js) */
+.col-perfil { display: flex; flex-direction: column; align-items: center; }
+.col-perfil .perfil { width: 100%; }
+.lema-bajo {
+  margin: 20px 0 0; font-size: 15px; font-weight: 800; letter-spacing: 5px; text-transform: uppercase;
+  white-space: nowrap; text-align: center; color: #fff; opacity: var(--lema-op, 0.08); transition: opacity 0.25s ease;
+}
+@media (max-width: 900px) { .lema-bajo { display: none; } }
+@keyframes deriva { from { transform: scale(1.05) translateX(0); } to { transform: scale(1.12) translateX(-3%); } }
+.perfil h2 { font-size: 20px; margin: 16px 0 2px; }
+.perfil p { color: var(--muted); font-size: 14px; margin: 0; }
+.perfil .redes { display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 14px; }
+.perfil .redes a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+/* Cinta de especialidades */
+.cinta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 16px 0; background: var(--surface); }
+.cinta .pista { display: flex; gap: 38px; width: max-content; animation: correr 70s linear infinite; }
+.cinta span { color: var(--muted); font-size: 15px; white-space: nowrap; }
+.cinta span::before { content: "◆"; color: var(--orange); font-size: 9px; margin-right: 12px; vertical-align: middle; }
+@keyframes correr { to { transform: translateX(-50%); } }
+
+/* Secciones */
+section { padding: 88px 0 0; }
+.num { color: var(--orange); font-size: 13px; letter-spacing: 2px; font-weight: 600; }
+h2.titulo { font-size: clamp(30px, 4vw, 46px); font-weight: 300; letter-spacing: -0.8px; line-height: 1.1; margin: 8px 0 14px; }
+h2.titulo strong { font-weight: 800; }
+.bajada { color: var(--muted); max-width: 680px; margin: 0 0 36px; }
+
+.grilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.item {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.item:hover { transform: translateY(-4px); border-color: rgba(61, 214, 196, 0.6); }
+.icono {
+  width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px;
+  background: linear-gradient(135deg, rgba(255,122,61,0.18), rgba(61,214,196,0.18)); color: var(--teal);
+}
+.icono svg { width: 24px; height: 24px; }
+.item h3 { font-size: 18px; margin: 0 0 6px; }
+.item p { color: var(--muted); font-size: 15px; margin: 0; }
+.item .dato { display: block; margin-top: 12px; font-weight: 700; color: var(--text); font-size: 15px; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tarjeta {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+  display: flex; flex-direction: column;
+}
+.tarjeta.destacada { border-color: rgba(255, 122, 61, 0.65); background: linear-gradient(180deg, rgba(255,122,61,0.10), var(--surface) 55%); }
+.tarjeta .etiqueta { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); margin: 0 0 10px; }
+.tarjeta h3 { font-size: 24px; margin: 0 0 8px; }
+.tarjeta .para { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.tarjeta ol, .tarjeta ul { padding-left: 20px; margin: 12px 0 0; font-size: 15px; color: #cfd5e2; }
+.tarjeta li { margin: 6px 0; }
+.tarjeta .acciones { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: nowrap; gap: 10px; }
+.tarjeta .acciones .btn { padding: 11px 16px; font-size: 14px; white-space: nowrap; }
+.stats { display: flex; gap: 22px; margin: 16px 0 0; }
+.stats div { font-size: 13px; color: var(--muted); }
+.stats strong { display: block; font-size: 26px; color: var(--text); font-weight: 800; }
+
+/* Experiencia */
+.exp { display: grid; gap: 16px; }
+.rol {
+  display: grid; grid-template-columns: 104px 1fr; gap: 26px; align-items: start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+}
+.logo {
+  width: 104px; height: 104px; border-radius: 22px; background: #fff; display: grid; place-items: center; overflow: hidden;
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,0.6);
+}
+.logo img { width: 82%; height: 72%; object-fit: contain; }
+.logo.texto { background: var(--surface-2); color: var(--teal); font-weight: 800; font-size: 26px; }
+
+/* Carrusel de logos, estilo muro de marcas: monocromo, de fondo, a otro ritmo que la cinta de especialidades */
+.logos-cinta { padding: 40px 0 6px; overflow: hidden; }
+.logos-cinta .rotulo { text-align: center; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin: 0 0 26px; }
+.logos-cinta .ventana {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.pista-logos { display: flex; align-items: center; gap: 76px; width: max-content; animation: correr 42s linear infinite reverse; }
+.logos-cinta:hover .pista-logos { animation-play-state: paused; }
+.lg { display: flex; align-items: center; height: 44px; }
+.lg img { height: 36px; width: auto; filter: brightness(0) invert(1); opacity: 0.55; transition: opacity 0.25s; }
+.lg.alto img { height: 44px; }
+.lg.txt { font-weight: 800; font-size: 23px; letter-spacing: 0.3px; white-space: nowrap; color: #fff; opacity: 0.5; transition: opacity 0.25s; }
+.lg:hover img, .lg.txt:hover { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .pista-logos { animation: none; } }
+
+/* Franja de marcas debajo del hero (versión anterior, ya no se usa) */
+.marcas { padding: 44px 0 8px; }
+.marcas .rotulo { text-align: center; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin: 0 0 22px; }
+.marcas .fila-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.marcas .marca { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px; }
+.marcas .marca .logo { width: 116px; height: 116px; transition: transform 0.25s; }
+.marcas .marca .logo img { width: 80px; height: 80px; }
+.marcas .marca:hover .logo { transform: translateY(-4px) scale(1.03); }
+.rol h3 { font-size: 19px; margin: 0; }
+.rol .meta { color: var(--muted); font-size: 14px; margin: 2px 0 10px; }
+.rol ul { margin: 0; padding-left: 18px; color: #cfd5e2; font-size: 15px; }
+.rol li { margin: 5px 0; }
+
+/* Comunidad */
+.comunidad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.comunidad .logo { width: 84px; height: 84px; border-radius: 18px; }
+.comunidad a {
+  display: grid; grid-template-columns: 84px 1fr; gap: 18px; align-items: center; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; color: var(--text);
+  transition: border-color 0.2s;
+}
+.comunidad a:hover { border-color: var(--teal); }
+.comunidad strong { display: block; font-size: 16px; }
+.comunidad span { color: var(--muted); font-size: 14px; }
+
+/* Cierre */
+.cierre {
+  margin: 96px 0 0; padding: 64px 40px; border-radius: 28px; text-align: center; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(255,122,61,0.22), rgba(61,214,196,0.16)), var(--surface);
+  border: 1px solid var(--line);
+}
+.cierre h2 { font-size: clamp(30px, 4.4vw, 52px); font-weight: 300; margin: 0 0 14px; letter-spacing: -1px; }
+.cierre h2 strong { font-weight: 800; }
+.cierre p { color: #cfd5e2; margin: 0 auto 26px; max-width: 560px; }
+.cierre .botones { justify-content: center; }
+footer { color: var(--muted); font-size: 14px; padding: 48px 0 56px; text-align: center; }
+
+/* Ventanas */
+dialog {
+  border: 1px solid var(--line); border-radius: 18px; padding: 28px; max-width: 420px; width: calc(100% - 40px);
+  background: var(--surface); color: var(--text);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); }
+dialog h3 { margin: 0 0 8px; font-size: 22px; }
+dialog p { color: #cfd5e2; margin: 0 0 16px; font-size: 15px; }
+dialog .mail { font-size: 19px; font-weight: 700; color: var(--text); word-break: break-all; }
+dialog input {
+  width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; margin: 0 0 14px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text);
+}
+dialog .fila { display: flex; flex-wrap: wrap; gap: 10px; }
+dialog .ok { color: var(--teal); font-weight: 600; }
+
+/* Aparición al hacer scroll */
+.aparece { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.aparece.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glow, .cinta .pista, .fondo-banner { animation: none; }
+  .aparece { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 900px) {
+  nav.top ul { display: none; }
+  .hero { padding: 56px 0 48px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+  .perfil { max-width: 360px; }
+  .grilla, .tarjetas, .comunidad { grid-template-columns: 1fr; }
+  .hook { font-size: 18px; }
+  section { padding-top: 64px; }
+  .rol { grid-template-columns: 1fr; }
+  .rol .logo { width: 80px; height: 80px; }
+  .marcas .marca .logo { width: 84px; height: 84px; }
+  .marcas .marca .logo img { width: 58px; height: 58px; }
+  .cierre { padding: 44px 22px; }
+}
