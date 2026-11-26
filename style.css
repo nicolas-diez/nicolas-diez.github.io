@@ -28,12 +28,25 @@ nav.top {
 }
 nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
 nav.top .brand { font-weight: 800; letter-spacing: 0.5px; color: var(--text); text-decoration: none; }
-nav.top .brand span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+nav.top .brand .marca-txt span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Logo que se borra y escribe el saludo al pasar el hero, con cursor que titila (site.js) */
+nav.top .brand { white-space: nowrap; }
+nav.top .brand .cursor {
+  display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; vertical-align: -0.15em;
+  background: var(--teal); opacity: 0;
+}
+nav.top .brand.escribiendo .cursor { opacity: 1; }
+nav.top .brand.escrito .cursor { opacity: 1; animation: titila 1.05s steps(1) infinite; }
+@keyframes titila { 50% { opacity: 0; } }
 nav.top ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
 nav.top ul a { color: var(--muted); text-decoration: none; }
 nav.top ul a b { color: var(--orange); font-weight: 600; margin-right: 6px; }
 nav.top ul a:hover { color: var(--text); }
-.lang { display: flex; gap: 10px; font-size: 13px; }
+.lang { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.lang .ic-idioma {
+  width: 16px; height: 16px; margin-right: 2px;
+  fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
 .lang a { color: var(--muted); text-decoration: none; }
 .lang strong { color: var(--text); }
 

@@ -137,6 +137,48 @@
     };
   }
 
+  // Logo del header: al pasar el hero, borra «Nicolás Diez» letra por letra y escribe el saludo
+  // («Hola, soy Nico»), y queda con el cursor titilando. Una sola vez por visita.
+  var marca = document.querySelector("nav.top .brand");
+  if (marca && hero && marca.getAttribute("data-saludo") && "IntersectionObserver" in window) {
+    var txt = marca.querySelector(".marca-txt");
+    var partes = marca.getAttribute("data-saludo").split("|");
+    var saludo = partes[0] + partes[1];
+    var hecho = false;
+    function escribirSaludo() {
+      if (hecho) return; hecho = true;
+      marca.classList.add("escribiendo");
+      if (quieto) { pintarFinal(); return; }
+      var actual = txt.textContent;
+      var borrar = setInterval(function () {
+        actual = actual.slice(0, -1);
+        txt.textContent = actual;
+        if (!actual.length) {
+          clearInterval(borrar);
+          var i = 0;
+          setTimeout(function () {
+            var tipear = setInterval(function () {
+              i++;
+              txt.textContent = saludo.slice(0, i);
+              if (i >= saludo.length) { clearInterval(tipear); pintarFinal(); }
+            }, 85);
+          }, 260);
+        }
+      }, 45);
+    }
+    function pintarFinal() {
+      txt.textContent = partes[0];
+      var resaltado = document.createElement("span");
+      resaltado.textContent = partes[1];
+      txt.appendChild(resaltado);
+      marca.classList.remove("escribiendo");
+      marca.classList.add("escrito");
+    }
+    new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) { if (!en.isIntersecting && en.boundingClientRect.top < 0) escribirSaludo(); });
+    }, { threshold: 0, rootMargin: "-60px 0px 0px 0px" }).observe(hero);
+  }
+
   // Puntos debajo de cada carrusel del celular: muestran que hay más tarjetas hacia el costado y cuál se ve.
   document.querySelectorAll(".grilla, .tarjetas").forEach(function (pista) {
     var hijos = pista.children;
