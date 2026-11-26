@@ -38,7 +38,7 @@ nav.top ul a:hover { color: var(--text); }
 .lang strong { color: var(--text); }
 
 /* Hero */
-.hero { position: relative; padding: 96px 0 72px; overflow: hidden; }
+.hero { position: relative; padding: 34px 0 56px; overflow: hidden; }
 .glow {
   position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.38; z-index: 0;
   animation: flotar 18s ease-in-out infinite alternate;
@@ -50,18 +50,18 @@ nav.top ul a:hover { color: var(--text); }
   to { transform: translate(-60px, 40px) scale(1.12); }
 }
 .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 56px; align-items: center; }
-.eyebrow { font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+.eyebrow { font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
 .eyebrow .sep { margin: 0 8px; }
 .ic-ub {
   width: 15px; height: 15px; vertical-align: -3px; margin-right: 6px;
   fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
 h1 {
-  font-size: clamp(40px, 6.4vw, 78px); line-height: 1.04; font-weight: 300;
-  letter-spacing: -1.5px; margin: 0 0 26px;
+  font-size: clamp(38px, 5vw, 64px); line-height: 1.04; font-weight: 300;
+  letter-spacing: -1.5px; margin: 0 0 20px;
 }
 h1 em { font-style: normal; font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hook { font-size: 20px; color: #cfd5e2; max-width: 640px; margin: 0 0 30px; }
+.hook { font-size: 18px; line-height: 1.55; color: #cfd5e2; max-width: 640px; margin: 0 0 24px; }
 .botones { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .btn {
   display: inline-block; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
