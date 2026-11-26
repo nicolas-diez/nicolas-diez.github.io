@@ -301,9 +301,16 @@ dialog .ok { color: var(--teal); font-weight: 600; }
 /* Celular: hero compacto. Encabezado más chico y pegado arriba, párrafo corto (los ejemplos quedan para pantallas grandes) */
 @media (max-width: 700px) {
   .hero { padding: 18px 0 36px; }
-  .eyebrow { font-size: 10px; letter-spacing: 1.2px; margin-bottom: 10px; line-height: 1.7; }
-  .eyebrow .sep { margin: 0 4px; }
-  .ic-ub { width: 12px; height: 12px; margin-right: 4px; vertical-align: -2px; }
+  /* En el celular el rol sale del encabezado (ya lo dicen el título y la tarjeta): queda una sola línea legible */
+  .eyebrow { font-size: 12px; letter-spacing: 1.4px; margin-bottom: 12px; line-height: 1.6; white-space: nowrap; }
+  .eyebrow .ey-rol { display: none; }
+}
+@media (max-width: 380px) {
+  .eyebrow { letter-spacing: 0.6px; }
+}
+@media (max-width: 700px) {
+  .eyebrow .sep { margin: 0 6px; }
+  .ic-ub { width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; }
   h1 { font-size: 36px; margin-bottom: 16px; }
   .hook { font-size: 16px; margin-bottom: 20px; }
   .solo-escritorio { display: none; }
