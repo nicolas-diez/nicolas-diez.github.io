@@ -11,17 +11,28 @@
   var AGENDA_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0zPDLLK01ipLNbF9NAXxIdnOMu8-7IG0LxDbCsJMW5fPeSzbWSWeKdweSclv7vH-M36S0J9JaI?gv=true";
   var agenda = document.getElementById("ventana-agenda");
   if (AGENDA_URL && agenda) {
+    // Una sola salida: la cruz arriba a la derecha, como en la mayoría de las ventanas (27-nov, feedback de Nico).
+    // Google no le avisa a la página cuándo se confirmó la reserva, así que la ventana no se puede cerrar sola.
     var cerrar = agenda.querySelector("[data-cierra]");
+    var etiqueta = cerrar ? cerrar.textContent.trim() : "Cerrar";
+    var titulo = agenda.querySelector("h3");
     agenda.querySelectorAll("p, form").forEach(function (n) { n.remove(); });
     agenda.classList.add("con-agenda");
+    var cabeza = document.createElement("div");
+    cabeza.className = "cabeza";
+    agenda.insertBefore(cabeza, titulo);
+    cabeza.appendChild(titulo);
+    var cruz = document.createElement("button");
+    cruz.type = "button";
+    cruz.className = "cruz";
+    cruz.setAttribute("data-cierra", "");
+    cruz.setAttribute("aria-label", etiqueta);
+    cruz.innerHTML = "&times;";
+    cabeza.appendChild(cruz);
     var marco = document.createElement("iframe");
-    marco.title = agenda.querySelector("h3").textContent;
+    marco.title = titulo.textContent;
     marco.setAttribute("loading", "lazy");
     agenda.appendChild(marco);
-    var fila = document.createElement("div");
-    fila.className = "fila";
-    if (cerrar) fila.appendChild(cerrar);
-    agenda.appendChild(fila);
   }
 
   function abrir(id) {
