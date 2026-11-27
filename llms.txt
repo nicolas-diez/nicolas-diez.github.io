@@ -13,7 +13,7 @@ Contact: nicolasjdiez@gmail.com · LinkedIn: https://www.linkedin.com/in/nicolas
 
 ## Fractional CPO
 
-For founders of fintech, marketplace and delivery companies: a two-week product diagnostic (product map, the three problems holding back growth, a prioritized list and a 90-day plan), then execution over months (specs, roadmap, leading the team through launch), user research and AI prototypes, and products with AI agents at the core (what each agent decides, what a person approves, how it's measured with evals).
+For founders of fintech, marketplace and delivery companies: a two-week product diagnostic (product map and the problems holding back growth, ending in a product and development strategy with a 90-day plan), then leading the plan's implementation (prototypes, specs, roadmap, Scrum, A/B tests, building the tech team and aligning stakeholders through launch), user research and AI prototypes, and products with AI agents at the core (what each agent decides, what a person approves, how it's measured with evals).
 
 ## Also
 
