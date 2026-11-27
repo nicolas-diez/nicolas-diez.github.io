@@ -38,7 +38,7 @@
     }
   });
 
-  // Linterna del hero: sigue al mouse o al dedo, ilumina el banner y descubre la malla de agua.
+  // Linterna del hero: sigue al mouse o al dedo, ilumina el banner y despierta la red de nodos.
   // En el celular se activa al tocar o deslizar sobre el hero, sin frenar el scroll. Nada si la persona pidió «reducir movimiento».
   var hero = document.querySelector(".hero");
   var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -82,53 +82,179 @@
     hero.addEventListener("touchcancel", function () { soltar(900); }, { passive: true });
   }
 
-  // Malla de agua: una grilla de líneas que se ondula en anillos alrededor del mouse,
-  // visible solo cerca del cursor y que se apaga despacio cuando el mouse sale.
+  // Red viva: polvo de puntos que flota sobre el hero. Cerca del mouse (o del dedo) la red se va armando:
+  // las conexiones crecen de a una desde un nodo hacia otro, en curvas suaves como neuronas, y nacen nodos
+  // nuevos que viven unos segundos. Los nodos grandes y cálidos son «agentes»: por sus conexiones viajan
+  // pulsos de luz. Al alejarse, las conexiones se repliegan y queda solo el polvo. Pausa fuera de pantalla.
+  // Agua: alrededor del cursor la superficie ondula (como la grilla de antes) y mueve nodos e hilos.
   function iniciarAgua(hero) {
     var canvas = hero.querySelector("canvas.malla");
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext("2d");
-    var PASO = 32, RADIO = 260, AMPLITUD = 9, LONGITUD = 26, VELOCIDAD = 3.2;
-    var mx = -9999, my = -9999, energia = 0, dentro = false, w = 0, h = 0, dpr = 1;
+    var RADIO = 300, ENLACE = 140, CELDA = 140, DENSIDAD = 2600, MAX_NUEVOS = 22;
+    var AMPLITUD = 9, LONGITUD = 26, VELOCIDAD = 3.2;
+    var mx = -9999, my = -9999, energia = 0, dentro = false, w = 0, h = 0, dpr = 1, visible = true;
+    var nodos = [], nuevos = [], conexiones = {}, pulsos = [], proximoId = 0, ultimoT = 0;
 
+    function nodo(x, y, agente, nuevo) {
+      return {
+        id: proximoId++, bx: x, by: y, x: x, y: y, c: 0, agente: agente,
+        r: agente ? 1.8 + Math.random() * 1.2 : 0.5 + Math.random() * 1.1,
+        fase: Math.random() * 6.28, vel: 0.15 + Math.random() * 0.35, amp: 4 + Math.random() * 10,
+        vida: nuevo ? 0 : 1, dura: nuevo ? 3.5 + Math.random() * 3 : 0, edad: 0
+      };
+    }
+    function sembrar() {
+      nodos = []; nuevos = []; conexiones = {}; pulsos = [];
+      var n = Math.round((w * h) / DENSIDAD);
+      for (var i = 0; i < n; i++) nodos.push(nodo(Math.random() * w, Math.random() * h, Math.random() < 0.07, false));
+    }
     function medir() {
       var r = hero.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = r.width; h = r.height;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sembrar();
     }
     medir();
     window.addEventListener("resize", medir);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
+    }
 
-    function desplazar(x, y, t) {
-      var dx = x - mx, dy = y - my, d = Math.sqrt(dx * dx + dy * dy);
-      if (d > RADIO || d < 0.001) return [x, y, 0];
-      var caida = Math.pow(1 - d / RADIO, 2);
-      var onda = Math.sin(d / LONGITUD - t * VELOCIDAD) * AMPLITUD * caida * energia;
-      return [x + (dx / d) * onda, y + (dy / d) * onda, caida];
+    function cercania(x, y) {
+      var d = Math.hypot(x - mx, y - my);
+      return d > RADIO ? 0 : Math.pow(1 - d / RADIO, 1.6) * energia;
+    }
+    // Punto de una curva suave entre A y B: la panza la fija cada conexión y respira con el tiempo.
+    function punto(A, B, curva, t, s) {
+      var cx = (A.x + B.x) / 2 - (B.y - A.y) * curva, cy = (A.y + B.y) / 2 + (B.x - A.x) * curva;
+      var u = 1 - s;
+      return [u * u * A.x + 2 * u * s * cx + s * s * B.x, u * u * A.y + 2 * u * s * cy + s * s * B.y];
     }
 
     function cuadro(ms) {
-      var t = ms / 1000;
-      energia += ((dentro ? 1 : 0) - energia) * 0.06;
+      requestAnimationFrame(cuadro);
+      if (!visible) return;
+      var t = ms / 1000, dt = Math.min(0.05, t - ultimoT || 0.016);
+      ultimoT = t;
+      energia += ((dentro ? 1 : 0) - energia) * 0.05;
       ctx.clearRect(0, 0, w, h);
-      if (energia > 0.01) {
-        var x0 = Math.max(0, Math.floor((mx - RADIO) / PASO) * PASO);
-        var x1 = Math.min(w, mx + RADIO), y0 = Math.max(0, Math.floor((my - RADIO) / PASO) * PASO), y1 = Math.min(h, my + RADIO);
-        ctx.lineWidth = 1;
-        for (var y = y0; y <= y1; y += PASO) {
-          for (var x = x0; x < x1; x += PASO) {
-            var a = desplazar(x, y, t), b = desplazar(x + PASO, y, t), c = desplazar(x, y + PASO, t);
-            var alfa = Math.max(a[2], b[2]) * 0.5 * energia;
-            if (alfa < 0.01) continue;
-            ctx.strokeStyle = "rgba(61, 214, 196," + alfa.toFixed(3) + ")";
-            ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
-            ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.stroke();
+
+      // Nacen nodos nuevos alrededor del cursor y se apagan solos.
+      if (energia > 0.3 && nuevos.length < MAX_NUEVOS && Math.random() < 0.08) {
+        var ang = Math.random() * 6.28, dist = 30 + Math.random() * (RADIO * 0.6);
+        nuevos.push(nodo(mx + Math.cos(ang) * dist, my + Math.sin(ang) * dist, Math.random() < 0.15, true));
+      }
+      for (var k = nuevos.length - 1; k >= 0; k--) {
+        var z = nuevos[k];
+        z.edad += dt;
+        z.vida = Math.min(1, z.edad / 0.8) * Math.max(0, Math.min(1, (z.dura - z.edad) / 1.2));
+        if (z.edad >= z.dura) nuevos.splice(k, 1);
+      }
+
+      var todos = nodos.concat(nuevos), grilla = {}, i, n, c;
+      for (i = 0; i < todos.length; i++) {
+        n = todos[i];
+        n.x = n.bx + Math.sin(t * n.vel + n.fase) * n.amp;
+        n.y = n.by + Math.cos(t * n.vel * 0.8 + n.fase) * n.amp;
+        c = cercania(n.x, n.y) * n.vida;
+        n.c = c;
+        if (c > 0) {
+          n.x += (mx - n.x) * 0.06 * c;
+          n.y += (my - n.y) * 0.06 * c;
+          // La onda de agua: empuja el nodo hacia adentro y hacia afuera, en anillos que salen del cursor.
+          var ddx = n.x - mx, ddy = n.y - my, dd = Math.sqrt(ddx * ddx + ddy * ddy);
+          if (dd > 0.001 && dd < RADIO) {
+            var onda = Math.sin(dd / LONGITUD - t * VELOCIDAD) * AMPLITUD * Math.pow(1 - dd / RADIO, 2) * energia;
+            n.x += (ddx / dd) * onda; n.y += (ddy / dd) * onda;
+          }
+          var key = Math.floor(n.x / CELDA) + ":" + Math.floor(n.y / CELDA);
+          (grilla[key] = grilla[key] || []).push(n);
+        }
+      }
+
+      // Qué pares podrían conectarse ahora. Cada uno se suma a la red con su propio ritmo, no todos a la vez.
+      var vigentes = {};
+      for (var g in grilla) {
+        var p = g.split(":"), gx = +p[0], gy = +p[1], celda = grilla[g];
+        for (var a = 0; a < celda.length; a++) {
+          var A = celda[a];
+          for (var ox = 0; ox <= 1; ox++) for (var oy = -1; oy <= 1; oy++) {
+            if (ox === 0 && oy < 0) continue;
+            var otra = grilla[(gx + ox) + ":" + (gy + oy)];
+            if (!otra) continue;
+            for (var b = (ox === 0 && oy === 0) ? a + 1 : 0; b < otra.length; b++) {
+              var B = otra[b];
+              if (Math.hypot(A.x - B.x, A.y - B.y) > ENLACE) continue;
+              var id = A.id < B.id ? A.id + "-" + B.id : B.id + "-" + A.id;
+              vigentes[id] = true;
+              if (!conexiones[id]) {
+                conexiones[id] = { A: A, B: B, largo: 0, espera: Math.random() * 2.5,
+                  curva: (Math.random() - 0.5) * 0.5, ritmo: 0.6 + Math.random() * 0.9 };
+              }
+            }
           }
         }
       }
-      requestAnimationFrame(cuadro);
+
+      // Las conexiones crecen desde un extremo hacia el otro, y se repliegan cuando dejan de valer.
+      var conAgente = [];
+      ctx.lineWidth = 0.8;
+      for (var cid in conexiones) {
+        var q = conexiones[cid], A2 = q.A, B2 = q.B;
+        if (vigentes[cid]) {
+          if (q.espera > 0) { q.espera -= dt; continue; }
+          q.largo = Math.min(1, q.largo + dt * q.ritmo);
+        } else {
+          q.largo -= dt * 1.4;
+          if (q.largo <= 0) { delete conexiones[cid]; continue; }
+        }
+        var d = Math.hypot(A2.x - B2.x, A2.y - B2.y);
+        var alfa = Math.max(0, 1 - d / (ENLACE * 1.15)) * Math.min(A2.c || 0.05, B2.c || 0.05) * 0.8;
+        if (alfa < 0.015 || q.largo <= 0) continue;
+        var curva = q.curva + Math.sin(t * 0.7 + A2.fase) * 0.06;
+        ctx.strokeStyle = "rgba(61, 214, 196," + alfa.toFixed(3) + ")";
+        ctx.beginPath();
+        var pasos = 10, inicio = punto(A2, B2, curva, t, 0);
+        ctx.moveTo(inicio[0], inicio[1]);
+        for (var s = 1; s <= pasos; s++) {
+          var pt = punto(A2, B2, curva, t, (s / pasos) * q.largo);
+          ctx.lineTo(pt[0], pt[1]);
+        }
+        ctx.stroke();
+        if (q.largo < 1) {                 // la punta que crece brilla un poco
+          var punta = punto(A2, B2, curva, t, q.largo);
+          ctx.fillStyle = "rgba(170, 245, 235," + Math.min(1, alfa * 2).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(punta[0], punta[1], 1.1, 0, 6.283); ctx.fill();
+        } else if (A2.agente || B2.agente) conAgente.push([q, curva, alfa]);
+      }
+
+      // Pulsos: mensajes que salen de un agente por una de sus conexiones ya armadas.
+      if (conAgente.length && pulsos.length < 12 && Math.random() < 0.2 * energia) {
+        var e = conAgente[Math.floor(Math.random() * conAgente.length)];
+        pulsos.push({ q: e[0], curva: e[1], ida: e[0].A.agente, s: 0 });
+      }
+      for (i = pulsos.length - 1; i >= 0; i--) {
+        var u = pulsos[i];
+        u.s += dt * 0.9;
+        if (u.s >= 1 || !u.q.A.c || !u.q.B.c) { pulsos.splice(i, 1); continue; }
+        var pp = punto(u.q.A, u.q.B, u.curva, t, u.ida ? u.s : 1 - u.s);
+        ctx.fillStyle = "rgba(255, 196, 140," + (0.9 * Math.min(u.q.A.c, u.q.B.c) * Math.sin(u.s * 3.14)).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(pp[0], pp[1], 1.6, 0, 6.283); ctx.fill();
+      }
+
+      // Los puntos: polvo tenue en todo el hero, más brillantes cerca del cursor; los agentes, cálidos.
+      for (i = 0; i < todos.length; i++) {
+        n = todos[i];
+        var luz = (0.10 + 0.85 * n.c) * n.vida;
+        if (luz < 0.01) continue;
+        ctx.fillStyle = n.agente
+          ? "rgba(255, 170, 110," + (luz * 0.9).toFixed(3) + ")"
+          : "rgba(170, 235, 225," + (luz * 0.8).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r * (1 + 0.5 * n.c), 0, 6.283); ctx.fill();
+      }
     }
     requestAnimationFrame(cuadro);
     return {
