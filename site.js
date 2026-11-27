@@ -6,7 +6,31 @@
   var FORM_ENDPOINT = "";
   var MAIL = "nicolasjdiez@gmail.com";
 
-  function abrir(id) { var d = document.getElementById(id); if (d) d.showModal(); }
+  // Agenda real (27-nov-2026): con AGENDA_URL (el link de la página de reservas de Google Calendar), «Agendá una
+  // sesión» abre la agenda dentro de la ventana, sin salir de la página. Vacío: queda el formulario del mail.
+  var AGENDA_URL = "";
+  var agenda = document.getElementById("ventana-agenda");
+  if (AGENDA_URL && agenda) {
+    var cerrar = agenda.querySelector("[data-cierra]");
+    agenda.querySelectorAll("p, form").forEach(function (n) { n.remove(); });
+    agenda.classList.add("con-agenda");
+    var marco = document.createElement("iframe");
+    marco.title = agenda.querySelector("h3").textContent;
+    marco.setAttribute("loading", "lazy");
+    agenda.appendChild(marco);
+    var fila = document.createElement("div");
+    fila.className = "fila";
+    if (cerrar) fila.appendChild(cerrar);
+    agenda.appendChild(fila);
+  }
+
+  function abrir(id) {
+    var d = document.getElementById(id);
+    if (!d) return;
+    var m = d.querySelector("iframe");
+    if (m && !m.src) m.src = AGENDA_URL;   // Google se carga recién cuando alguien abre la agenda
+    d.showModal();
+  }
   document.querySelectorAll("[data-abre]").forEach(function (b) {
     b.addEventListener("click", function (e) { e.preventDefault(); abrir(b.getAttribute("data-abre")); });
   });

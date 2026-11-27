@@ -293,6 +293,12 @@ dialog input {
 }
 dialog .fila { display: flex; flex-wrap: wrap; gap: 10px; }
 dialog .ok { color: var(--teal); font-weight: 600; }
+/* La agenda de Google dentro de la ventana: más ancha, con su fondo claro */
+dialog.con-agenda { max-width: 760px; padding: 20px; }
+dialog.con-agenda iframe {
+  display: block; width: 100%; height: min(640px, 72vh); border: 0; border-radius: 12px; background: #fff; margin: 4px 0 14px;
+}
+@media (max-width: 700px) { dialog.con-agenda { width: calc(100% - 16px); padding: 14px; } dialog.con-agenda iframe { height: 74vh; } }
 
 /* Aparición al hacer scroll */
 .aparece { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
