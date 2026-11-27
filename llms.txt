@@ -8,7 +8,7 @@ Contact: nicolasjdiez@gmail.com · LinkedIn: https://www.linkedin.com/in/nicolas
 
 - Rappi, Head of Product, Pricing & Checkout (2025 to present): pricing and fee experimentation with eight-figure annualized EBITDA impact; checkout and payments across mobile apps and web; AI-native product development with agents.
 - Rappi, Head of Product, Restaurant Integrations (2023 to 2025): one standard, multi-tenant integration API for 200+ POS partners and 100K+ merchants; integrated order share from 35% to 60%; 99.9% uptime; led Rappi's side of Open Delivery, Brazil's open API standard; public Financial API.
-- Despegar, Senior PM, M&A Integrations and B2B2C Platforms (2019 to 2022): multi-tenant white-label platform for Visa, Mastercard, Santander, Itaú, BBVA, Nubank, Liverpool and Coppel across 10+ countries; B2B from under 1% to 35% of revenue; post-M&A integrations cut from about 12 months to 3; led and mentored PMs and POs.
+- Despegar, Senior Product Manager, M&A Integrations and B2B2C Platforms (2019 to 2022): multi-tenant white-label platform for Visa, Mastercard, Santander, Itaú, BBVA, Nubank, Liverpool and Coppel across 10+ countries; B2B from under 1% to 35% of revenue; post-M&A integrations cut from about 12 months to 3; led, coached and mentored a team of B2B and B2B2C PMs and POs.
 - Mercado Pago, UX Product Specialist (2017 to 2019): founding team of in-store QR payments.
 
 ## Fractional CPO
