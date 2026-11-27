@@ -305,6 +305,9 @@ dialog .cruz {
 dialog .cruz:hover, dialog .cruz:focus-visible { background: rgba(255, 255, 255, 0.1); }
 dialog.con-agenda iframe {
   display: block; width: 100%; height: min(700px, calc(100vh - 120px)); border: 0; border-radius: 12px; background: #fff;
+  /* Modo oscuro (27-nov, Nico): Google no ofrece tema oscuro, así que se invierten los colores y se rota el tono
+     para que los azules sigan azules. Costo aceptado: la foto chica de arriba se ve en negativo. */
+  filter: invert(0.92) hue-rotate(180deg);
 }
 @media (max-width: 700px) {
   dialog.con-agenda {
