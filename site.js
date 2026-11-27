@@ -8,7 +8,7 @@
 
   // Agenda real (27-nov-2026): con AGENDA_URL (el link de la página de reservas de Google Calendar), «Agendá una
   // sesión» abre la agenda dentro de la ventana, sin salir de la página. Vacío: queda el formulario del mail.
-  var AGENDA_URL = "";
+  var AGENDA_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0zPDLLK01ipLNbF9NAXxIdnOMu8-7IG0LxDbCsJMW5fPeSzbWSWeKdweSclv7vH-M36S0J9JaI?gv=true";
   var agenda = document.getElementById("ventana-agenda");
   if (AGENDA_URL && agenda) {
     var cerrar = agenda.querySelector("[data-cierra]");
